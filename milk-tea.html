@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>奶茶店 · 商品管理</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #222; }
+  h1 { font-size: 22px; }
+  .form { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+  button { padding: 8px 14px; border: 0; border-radius: 6px; cursor: pointer; background: #2563eb; color: #fff; }
+  button.danger { background: #dc2626; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid #eee; }
+  .msg { color: #059669; min-height: 20px; }
+</style>
+</head>
+<body>
+<h1>奶茶店 · 商品管理</h1>
+
+<div class="form">
+  <input id="name" placeholder="商品名">
+  <input id="price" placeholder="价格" type="number">
+  <input id="stock" placeholder="库存" type="number">
+  <button onclick="add()">添加</button>
+</div>
+<div class="msg" id="msg"></div>
+
+<table>
+  <thead><tr><th>ID</th><th>商品名</th><th>价格</th><th>库存</th><th>操作</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<script>
+const API = 'http://127.0.0.1:8000/products';
+const $ = id => document.getElementById(id);
+
+// 查：拉列表并渲染
+async function load() {
+  const res = await fetch(API);
+  const list = await res.json();
+  $('rows').innerHTML = list.map(p => `
+    <tr>
+      <td>${p.id}</td>
+      <td>${p.name}</td>
+      <td>￥${p.price}</td>
+      <td>${p.stock}</td>
+      <td><button class="danger" onclick="del(${p.id})">删除</button></td>
+    </tr>`).join('');
+}
+
+// 增
+async function add() {
+  await fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: $('name').value,
+      price: Number($('price').value),
+      stock: Number($('stock').value)
+    })
+  });
+  $('msg').textContent = '已添加';
+  $('name').value = $('price').value = $('stock').value = '';
+  load();
+}
+
+// 删
+async function del(id) {
+  await fetch(`${API}/${id}`, { method: 'DELETE' });
+  $('msg').textContent = '已删除';
+  load();
+}
+
+load(); // 页面一打开就加载
+</script>
+</body>
+</html>

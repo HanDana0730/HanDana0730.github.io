@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大拿的个人作品集</title>
+<style>
+  :root { --ink:#1a1a1a; --sub:#6b7280; --line:#e5e7eb; --accent:#2563eb; --bg:#fafafa; }
+  * { box-sizing:border-box; }
+  body { font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; max-width:840px; margin:0 auto; padding:72px 24px 48px; color:var(--ink); background:var(--bg); line-height:1.6; }
+  h1 { font-size:30px; margin:0 0 8px; letter-spacing:-.5px; }
+  .lead { color:var(--sub); font-size:16px; margin:0 0 56px; }
+  .sec-title { font-size:13px; color:var(--sub); letter-spacing:1px; margin:0 0 16px; text-transform:uppercase; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { display:block; background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px; text-decoration:none; color:inherit; transition:transform .15s,border-color .15s; }
+  .card:hover { transform:translateY(-3px); border-color:var(--accent); }
+  .tag { display:inline-block; font-size:11px; color:var(--accent); background:#eff6ff; padding:3px 9px; border-radius:20px; margin-bottom:14px; }
+  .card h2 { font-size:18px; margin:0 0 8px; }
+  .card p { font-size:14px; color:var(--sub); margin:0; }
+  .arrow { float:right; color:var(--accent); font-size:20px; line-height:1; }
+  footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--line); font-size:13px; color:var(--sub); }
+  code { background:#f3f4f6; padding:2px 6px; border-radius:5px; font-size:12px; }
+</style>
+</head>
+<body>
+  <h1>大拿的实验室</h1>
+  <p class="lead">一些边学边做的东西。从零开始，持续更新。</p>
+
+  <p class="sec-title">作品 / Projects</p>
+  <div class="grid">
+    <a class="card" href="ai-dashboard.html">
+      <span class="tag">数据看板</span>
+      <span class="arrow">↗</span>
+      <h2>AI 晨报仪表盘</h2>
+      <p>每天该看的，一屏看完。</p>
+    </a>
+    <a class="card" href="english-tracker.html">
+      <span class="tag">学习工具</span>
+      <span class="arrow">↗</span>
+      <h2>英语学习进度追踪器</h2>
+      <p>把坚持变成看得见的进度。</p>
+    </a>
+    <a class="card" href="milk-tea.html">
+      <span class="tag">小项目</span>
+      <span class="arrow">↗</span>
+      <h2>奶茶店商品管理</h2>
+      <p>一个增删改查的练手页面。</p>
+    </a>
+  </div>
+
+  <footer>
+    这个页面通过 <code>GitHub Pages</code> 发布 · 用 git 从本地推上来
+  </footer>
+</body>
+</html>

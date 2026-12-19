@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英语进阶 · 学习进度追踪器</title>
+<style>
+:root{
+  --bg:#f4f6fb;--panel:#fff;--ink:#0f172a;--ink2:#475569;--ink3:#94a3b8;--line:#e6eaf2;
+  --indigo:#4f46e5;--teal:#0d9488;--amber:#d97706;--rose:#e11d48;--blue:#2563eb;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.14)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:
+  radial-gradient(1100px 420px at 12% -8%,#e5edff 0%,rgba(229,237,255,0) 62%),
+  radial-gradient(900px 380px at 92% -4%,#dff5f1 0%,rgba(223,245,241,0) 60%),var(--bg);
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 72px}
+
+.hero{position:relative;overflow:hidden;margin:26px 0 20px;padding:30px 32px 26px;border-radius:22px;
+  background:linear-gradient(135deg,#1e1b4b 0%,#312e81 42%,#4c1d95 100%);color:#fff;
+  box-shadow:0 22px 44px -22px rgba(49,46,129,.6)}
+.hero:after{content:"";position:absolute;right:-60px;bottom:-120px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(56,189,248,.42),rgba(56,189,248,0) 68%)}
+.hero:before{content:"";position:absolute;right:120px;top:-90px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(244,114,182,.34),rgba(244,114,182,0) 70%)}
+.eyebrow{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;
+  letter-spacing:.14em;text-transform:uppercase;color:#c7d2fe;font-weight:600}
+.eyebrow .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;
+  background:rgba(255,255,255,.14);letter-spacing:.04em;text-transform:none;font-size:12px;color:#e0e7ff}
+.eyebrow .pill i{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+h1{position:relative;margin:12px 0 6px;font-size:clamp(26px,3.4vw,40px);line-height:1.2;letter-spacing:-.5px}
+h1 small{display:block;margin-top:8px;font-size:14px;font-weight:500;color:#c7d2fe;letter-spacing:0}
+.stats{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
+.stat{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);transition:.18s}
+.stat:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.stat .sv{font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .sv em{font-size:13px;font-style:normal;font-weight:500;opacity:.8}
+.stat .sl{font-size:12px;color:#dbe3ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat.hl{background:linear-gradient(140deg,rgba(255,255,255,.96),rgba(226,232,255,.9));border-color:transparent;color:#1e1b4b}
+.stat.hl .sl{color:#4338ca;font-weight:600}
+
+.navbar{position:sticky;top:0;z-index:50;padding:9px 0;margin-bottom:22px;
+  background:rgba(244,246,251,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navinner{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.navinner::-webkit-scrollbar{display:none}
+.navitem{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--ink2);transition:.18s;cursor:pointer}
+.navitem .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.navitem:hover{border-color:var(--c);color:var(--ink)}
+.navitem.on{background:var(--c);border-color:var(--c);color:#fff}
+
+.sec{margin-bottom:34px;scroll-margin-top:70px}
+.sechead{display:flex;align-items:center;gap:11px;margin:0 0 14px;flex-wrap:wrap}
+.ico{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;color:var(--c);background:var(--tint);flex:0 0 auto}
+.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sechead h2{margin:0;font-size:19px;letter-spacing:-.2px}
+.cnt{margin-left:auto;font-size:12.5px;color:var(--ink2);background:#fff;border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+.sub{font-size:13px;color:var(--ink3);font-weight:400;margin-left:4px}
+
+.card{position:relative;padding:18px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.grid2,.grid3,.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid2,.grid3,.stats{grid-template-columns:1fr}}
+
+label.fld{display:block;font-size:12.5px;color:var(--ink2);font-weight:600;margin:0 0 6px}
+input[type=date],input[type=number],input[type=text],textarea,select{
+  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;
+  font:14px/1.5 inherit;color:var(--ink);outline:none;transition:.15s}
+input:focus,textarea:focus,select:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,.12);background:#fff}
+textarea{resize:vertical;min-height:64px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;border-radius:10px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--indigo);color:var(--indigo)}
+.btn.primary{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.btn.primary:hover{background:#4338ca}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 11px;font-size:12.5px}
+.btn.danger{color:var(--rose);border-color:#fecdd3}
+.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+.taskline{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fbfcfe;margin-bottom:8px;transition:.15s;cursor:pointer}
+.taskline:has(.chk:checked){background:#f0fdf6;border-color:#a7f3d0}
+.taskline .tl-t{font-weight:600;font-size:14px}
+.taskline .tl-d{font-size:12px;color:var(--ink3)}
+.chk{width:18px;height:18px;accent-color:var(--indigo);cursor:pointer;vertical-align:middle;flex:0 0 auto}
+
+input[type=range]{width:100%;accent-color:var(--indigo)}
+.rangelabel{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-top:2px}
+
+.kpi{background:var(--muted,#f1f5f9);border-radius:12px;padding:13px 14px}
+.kpi .kl{font-size:12px;color:var(--ink2);font-weight:600}
+.kpi .kv{font-size:23px;font-weight:700;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .kv em{font-size:12px;font-style:normal;color:var(--ink3);font-weight:500}
+
+.chartbox{position:relative;width:100%;height:230px}
+.chartbox canvas{width:100%!important;height:100%!important}
+
+.weektable{width:100%;border-collapse:collapse;font-size:13px}
+.weektable th,.weektable td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.weektable th{font-size:12px;color:var(--ink2);font-weight:600;background:#f8fafc;position:sticky;top:0}
+.weektable tr.cur{background:#eef2ff}
+.weektable tr.cur td{color:#1e1b4b;font-weight:500}
+.weektable .wn{font-weight:700;color:var(--indigo);white-space:nowrap}
+.phasepill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+
+.hist{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.hrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;transition:.15s}
+.hrow:hover{background:#fbfcfe;border-color:#d7deec}
+.hdate{font-size:12.5px;font-weight:700;color:var(--ink);min-width:88px;font-variant-numeric:tabular-nums}
+.badges{display:flex;gap:5px;flex-wrap:wrap}
+.bdg{font-size:11px;padding:2px 7px;border-radius:999px;font-weight:600}
+.bdg.on{background:#dcfce7;color:#166534}
+.bdg.off{background:#f1f5f9;color:#94a3b8}
+.hmeta{font-size:12px;color:var(--ink2);margin-left:auto;text-align:right;white-space:nowrap}
+.hnote{font-size:12px;color:var(--ink3);font-style:italic}
+.empty{padding:36px 16px;text-align:center;color:var(--ink3);font-size:14px}
+.empty b{display:block;color:var(--ink2);font-size:15px;margin-bottom:4px}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:99;padding:11px 20px;border-radius:12px;
+  background:#0f172a;color:#fff;font-size:14px;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn.primary{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.btn.primary:hover{background:#4338ca}
+.btn.tiny{padding:6px 11px;font-size:12.5px}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--rose);border-color:#fecdd3}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600}
+.tag.blue{background:#dbeafe;color:#1e40af}.tag.teal{background:#ccfbf1;color:#115e59}.tag.amber{background:#fef3c7;color:#92400e}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.wkrow.on{background:#eef2ff}
+.wkrow.on td:first-child{font-weight:700;color:var(--indigo)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--ink3);font-weight:600;white-space:nowrap}
+tbody tr:hover{background:#f8fafc}
+.prog{height:9px;border-radius:999px;background:#eef2f7;overflow:hidden}
+.prog>i{display:block;height:100%;border-radius:999px;transition:width .5s}
+.kv{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin:9px 0}
+.kv b{font-variant-numeric:tabular-nums}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:340px}
+.cday{aspect-ratio:1;border-radius:6px;background:#eef2f7;display:grid;place-items:center;font-size:10px;color:var(--ink3)}
+.cday.l1{background:#c7d2fe;color:#1e40af}.cday.l2{background:#818cf8;color:#fff}.cday.l3{background:#4338ca;color:#fff}
+.cday.today{outline:2px solid var(--rose);outline-offset:1px}
+.foot{margin-top:8px;padding:20px 24px;border-radius:18px;background:linear-gradient(135deg,#0f172a,#1e293b);color:#cbd5e1;font-size:12.5px}
+.foot b{color:#fff}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">
+      <span>English progress tracker</span>
+      <span class="pill"><i></i><span id="heroTarget">目标：雅思 6.0–6.5</span></span>
+    </div>
+    <h1>英语进阶 · 学习进度追踪器
+      <small>1–2 年路线 · 阶段1 地基重建（13 周）· 听说读写运用自如</small>
+    </h1>
+    <div class="stats">
+      <div class="stat hl"><div class="sv" id="sWeek">—<em> 周</em></div><div class="sl">当前周次</div></div>
+      <div class="stat"><div class="sv" id="sDays">0</div><div class="sl">累计打卡天数</div></div>
+      <div class="stat"><div class="sv" id="sStreak">0</div><div class="sl">连续打卡</div></div>
+      <div class="stat"><div class="sv" id="sWords">0</div><div class="sl">累计新词</div></div>
+      <div class="stat"><div class="sv" id="sHours">0<em> h</em></div><div class="sl">累计学习时长</div></div>
+    </div>
+  </header>
+
+  <nav class="navbar"><div class="navinner">
+    <button class="navitem on" data-tab="check" style="--c:var(--indigo)"><span class="dot"></span>每日打卡</button>
+    <button class="navitem" data-tab="dash" style="--c:var(--teal)"><span class="dot"></span>进度看板</button>
+    <button class="navitem" data-tab="plan" style="--c:var(--blue)"><span class="dot"></span>13周计划</button>
+    <button class="navitem" data-tab="result" style="--c:var(--amber)"><span class="dot"></span>成果查询</button>
+    <button class="navitem" data-tab="setting" style="--c:var(--rose)"><span class="dot"></span>设置</button>
+  </div></nav>
+
+  <!-- 每日打卡 -->
+  <section class="sec" id="tab-check">
+    <div class="sechead" style="--c:var(--indigo);--tint:#eef2ff">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+      <h2>今日打卡 <span class="sub" id="todayLabel"></span></h2>
+      <span class="cnt" id="checkStatus">未打卡</span>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <label class="fld">三条固定动作（每天约 70 分钟）</label>
+        <label class="taskline"><input type="checkbox" class="chk" id="cPro"><span><span class="tl-t">发音跟读</span><br><span class="tl-d">15 min · 跟读模仿+录音对比</span></span></label>
+        <label class="taskline"><input type="checkbox" class="chk" id="cVoc"><span><span class="tl-t">词汇打卡</span><br><span class="tl-d">20 min · APP 新词+复习</span></span></label>
+        <label class="taskline"><input type="checkbox" class="chk" id="cLis"><span><span class="tl-t">听力精听</span><br><span class="tl-d">35 min · 听写+泛听</span></span></label>
+
+        <div style="height:14px"></div>
+        <div class="grid2" style="gap:12px">
+          <div><label class="fld">今日新学单词数</label><input type="number" id="cWords" min="0" max="200" value="20"></div>
+          <div><label class="fld">今日听懂比例 <span id="pctVal" style="color:var(--indigo)">60%</span></label><input type="range" id="cPct" min="0" max="100" value="60" style="padding:0;width:100%"></div>
+        </div>
+        <div style="height:12px"></div>
+        <label class="fld">今日一句话总结</label>
+        <textarea id="cNote" placeholder="例：单元音 /i:/ 和 /ɪ/ 还是分不清，明天重点练……"></textarea>
+        <div style="height:14px"></div>
+        <div class="toolbar">
+          <button class="btn primary" id="saveBtn">保存今日打卡</button>
+          <button class="btn ghost tiny" id="fillYesterday">用昨天数据预填</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="fld" style="margin-bottom:12px">最近 7 天</label>
+        <div id="recentList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 进度看板 -->
+  <section class="sec hide" id="tab-dash">
+    <div class="sechead" style="--c:var(--teal);--tint:#ccfbf1">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+      <h2>进度看板</h2>
+    </div>
+
+    <div class="grid3" style="margin-bottom:16px">
+      <div class="card">
+        <div class="kv"><span>发音任务完成率</span><b id="rPro">0%</b></div><div class="prog"><i id="bPro" style="background:var(--indigo);width:0"></i></div>
+        <div class="kv"><span>词汇任务完成率</span><b id="rVoc">0%</b></div><div class="prog"><i id="bVoc" style="background:var(--teal);width:0"></i></div>
+        <div class="kv"><span>听力任务完成率</span><b id="rLis">0%</b></div><div class="prog"><i id="bLis" style="background:var(--amber);width:0"></i></div>
+      </div>
+      <div class="card">
+        <div class="kv"><span>阶段1 词汇目标</span><b id="vocTargetTxt">0 / 1500</b></div>
+        <div class="prog" style="height:12px"><i id="vocTargetBar" style="background:linear-gradient(90deg,#4f46e5,#0d9488);width:0"></i></div>
+        <p style="font-size:12.5px;color:var(--ink2);margin:12px 0 0" id="vocHint">累计新词达到 1500，才算过听力地基关。</p>
+      </div>
+      <div class="card">
+        <div class="kv"><span>当前阶段</span><b id="phaseName">阶段1 · 地基重建</b></div>
+        <div class="kv"><span>已完成周数</span><b id="doneWeeks">0 / 104</b></div>
+        <div class="kv"><span>听懂比例趋势</span><b id="pctTrend">—</b></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="sechead" style="--c:var(--teal);--tint:#ccfbf1;margin-bottom:8px">
+        <h2 style="font-size:15px">累计新词增长曲线</h2>
+        <div class="legend"><span><i style="background:var(--indigo)"></i>累计新词</span><span><i style="background:var(--teal)"></i>目标线 1500</span></div>
+      </div>
+      <div style="position:relative;width:100%;height:230px"><canvas id="chartVoc" role="img" aria-label="累计新词增长曲线"></canvas></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="sechead" style="--c:var(--amber);--tint:#fef3c7;margin-bottom:8px"><h2 style="font-size:15px">近 14 天学习时长</h2></div>
+        <div style="position:relative;width:100%;height:190px"><canvas id="chartMin" role="img" aria-label="近14天学习时长柱状图"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="sechead" style="--c:var(--indigo);--tint:#eef2ff;margin-bottom:10px"><h2 style="font-size:15px">打卡日历（本月）</h2></div>
+        <div class="calendar" id="cal"></div>
+        <div class="legend"><span><i style="background:#c7d2fe"></i>部分</span><span><i style="background:#818cf8"></i>2项</span><span><i style="background:#4338ca"></i>全勤</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13周计划 -->
+  <section class="sec hide" id="tab-plan">
+    <div class="sechead" style="--c:var(--blue);--tint:#dbeafe">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+      <h2>阶段1 · 13 周计划表</h2>
+      <span class="cnt">高亮行 = 当前周</span>
+    </div>
+    <div class="grid3" style="margin-bottom:16px">
+      <div class="card" style="border-top:3px solid var(--indigo)"><span class="tag blue">第 1–4 周</span><h3 style="margin:8px 0 4px;font-size:15px">音标攻坚</h3><p style="font-size:12.5px;color:var(--ink2);margin:0">48 个音标 · 词汇 0→420 · 跟读辨音</p></div>
+      <div class="card" style="border-top:3px solid var(--teal)"><span class="tag teal">第 5–8 周</span><h3 style="margin:8px 0 4px;font-size:15px">连读节奏</h3><p style="font-size:12.5px;color:var(--ink2);margin:0">音节重音连读 · 词汇 420→980 · 慢速听写</p></div>
+      <div class="card" style="border-top:3px solid var(--amber)"><span class="tag amber">第 9–13 周</span><h3 style="margin:8px 0 4px;font-size:15px">听音辨词</h3><p style="font-size:12.5px;color:var(--ink2);margin:0">数字/场景词 · 词汇 980→1500 · 对话听写</p></div>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <table id="planTable">
+        <thead><tr><th>周</th><th>发音主攻</th><th>词汇任务</th><th>听力任务</th><th>周末检查点</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 成果查询 -->
+  <section class="sec hide" id="tab-result">
+    <div class="sechead" style="--c:var(--amber);--tint:#fef3c7">
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <h2>成果查询</h2>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="toolbar" style="margin-bottom:14px">
+        <select id="filterSel" style="width:auto">
+          <option value="all">全部记录</option>
+          <option value="phase1">阶段1（第1–13周）</option>
+          <option value="full">三项全勤</option>
+          <option value="7">最近7天</option>
+        </select>
+        <span class="cnt" id="recCount" style="margin-left:0">0 条</span>
+      </div>
+      <div id="historyList"></div>
+    </div>
+    <div class="card">
+      <label class="fld" style="margin-bottom:10px">数据管理（全部保存在本机浏览器）</label>
+      <div class="toolbar">
+        <button class="btn tiny" id="exportBtn">导出备份（JSON）</button>
+        <button class="btn tiny" id="importBtn">导入备份</button>
+        <button class="btn tiny danger" id="clearBtn">清空所有数据</button>
+        <input type="file" id="importFile" accept="application/json" class="hide">
+      </div>
+      <p style="font-size:12px;color:var(--ink3);margin:12px 0 0">提示：数据存在当前浏览器。更换电脑或清理浏览器数据前，请先导出备份。导出文件可随时导入恢复。</p>
+    </div>
+  </section>
+
+  <!-- 设置 -->
+  <section class="sec hide" id="tab-setting">
+    <div class="sechead" style="--c:var(--rose);--tint:#ffe4e6">
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+      <h2>设置</h2>
+    </div>
+    <div class="card" style="max-width:520px">
+      <label class="fld">学习开始日期（用于计算当前周次）</label>
+      <input type="date" id="startDate">
+      <p style="font-size:12.5px;color:var(--ink2);margin:10px 0 16px">周次 = 从开始日期起每 7 天为一周。今天是第几周，会同步显示在顶部和计划表高亮行。</p>
+      <button class="btn primary" id="saveStart">保存设置</button>
+      <div style="height:22px"></div>
+      <label class="fld">总体目标（可自定义，用于顶部展示）</label>
+      <input type="text" id="goalInput" placeholder="例：目标：雅思 6.5，单项不低于 6.0">
+      <button class="btn primary tiny" id="saveGoal" style="margin-top:10px">保存目标</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div><b>英语进阶 · 学习进度追踪器</b> ｜ 数据仅存本机浏览器，不上传任何服务器。</div>
+    <div style="margin-top:6px">路线：阶段1 地基重建 13 周 → 阶段2 能力构建 → 阶段3 雅思攻坚 → 阶段4 冲刺拿证。每一条线的核心：<b>词汇打卡每天不能断</b>。</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY="engTracker_v1";
+  var PLAN=[
+    {w:1,seg:"音标攻坚",focus:"单元音 12 个（/i:/ /ɪ/ /e/ /æ/ 等）",words:"每天15词 · 累计105",listen:"跟读元音 · 录音自比",check:"能读准 12 个元音"},
+    {w:2,seg:"音标攻坚",focus:"双元音 8 个（/eɪ/ /aɪ/ /əʊ/ 等）",words:"累计 210",listen:"辨音小游戏",check:"元音 24 个全过关"},
+    {w:3,seg:"音标攻坚",focus:"清/浊辅音（/p/ /b/ /θ/ /ð/ 等）",words:"累计 315",listen:"跟读辅音",check:"48 音标读对八成"},
+    {w:4,seg:"音标攻坚",focus:"辅音收尾+音节入门 · 音标总复习",words:"累计 420",listen:"ESLPod 听音辨词",check:"音标关通过"},
+    {w:5,seg:"连读节奏",focus:"音节划分 + 单词重音",words:"每天20词 · 累计560",listen:"VOA 慢速跟读",check:"长词能读对重音"},
+    {w:6,seg:"连读节奏",focus:"连读（辅音+元音）",words:"累计 700",listen:"短句听写",check:"能听出连读"},
+    {w:7,seg:"连读节奏",focus:"弱读 + 缩读（gonna/wanna）",words:"累计 840",listen:"ESLPod 精听",check:"听懂缩读"},
+    {w:8,seg:"连读节奏",focus:"失去爆破 + 意群停顿",words:"累计 980",listen:"慢速短文听写",check:"听懂慢速大意"},
+    {w:9,seg:"听音辨词",focus:"数字/时间/拼写听辨（工作高频）",words:"每天20词 · 累计1120",listen:"数字听写专项",check:"报电话号码不卡"},
+    {w:10,seg:"听音辨词",focus:"日常对话精听",words:"累计 1260",listen:"BBC 6 分钟",check:"听懂 60% 日常对话"},
+    {w:11,seg:"听音辨词",focus:"工作场景词（会议/邮件/行业）",words:"累计 1400",listen:"行业材料泛听",check:"听懂本行高频词"},
+    {w:12,seg:"听音辨词",focus:"影子跟读强化",words:"累计 1500",listen:"同步跟读",check:"跟上语速不掉队"},
+    {w:13,seg:"听音辨词",focus:"阶段自测 + 复盘",words:"复习巩固",listen:"完整测试",check:"达成1500词+听懂常速"}
+  ];
+
+  function $(id){return document.getElementById(id)}
+  function pad(n){return String(n).padStart(2,"0")}
+  function fmt(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+  function today(){return fmt(new Date())}
+  function parse(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
+  function dayDiff(a,b){return Math.round((parse(b)-parse(a))/86400000)}
+  function daysAgo(n){var d=new Date();d.setDate(d.getDate()-n);return fmt(d)}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+  function load(){
+    try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d==="object"){d.records=d.records||[];return d}}
+    catch(e){}
+    return {startDate:today(),goal:"目标：雅思 6.0–6.5",records:[]};
+  }
+  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){toast("保存失败：本地存储不可用")}}
+  var DATA=load();
+
+  function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove("show")},2200)}
+  function currentWeek(){return Math.max(1,Math.floor(dayDiff(DATA.startDate,today())/7)+1)}
+  function phaseName(w){return w<=13?"阶段1 · 地基重建":w<=40?"阶段2 · 能力构建":w<=90?"阶段3 · 雅思攻坚":"阶段4 · 冲刺拿证"}
+  function getRec(date){for(var i=0;i<DATA.records.length;i++)if(DATA.records[i].date===date)return DATA.records[i];return null}
+  function streak(){
+    var set={};DATA.records.forEach(function(r){set[r.date]=1});
+    var n=0,d=new Date();
+    if(!set[fmt(d)])d.setDate(d.getDate()-1);
+    while(set[fmt(d)]){n++;d.setDate(d.getDate()-1)}
+    return n;
+  }
+  function totalWords(){return DATA.records.reduce(function(s,r){return s+(+r.words||0)},0)}
+  function totalMin(){return DATA.records.reduce(function(s,r){return s+(+r.min||0)},0)}
+
+  function renderHero(){
+    $("sWeek").innerHTML=currentWeek()+"<em> 周</em>";
+    $("sDays").textContent=DATA.records.length;
+    $("sStreak").textContent=streak();
+    $("sWords").textContent=totalWords().toLocaleString();
+    var h=totalMin()/60;$("sHours").innerHTML=h.toFixed(1)+"<em> h</em>";
+    $("heroTarget").textContent=DATA.goal||"目标：雅思 6.0–6.5";
+    $("todayLabel").textContent="· "+today();
+  }
+
+  // 打卡
+  function fillForm(rec){
+    $("cPro").checked=rec?!!rec.pro:false;
+    $("cVoc").checked=rec?!!rec.voc:false;
+    $("cLis").checked=rec?!!rec.lis:false;
+    $("cWords").value=rec&&rec.words!=null?rec.words:20;
+    $("cPct").value=rec&&rec.pct!=null?rec.pct:60;
+    $("cNote").value=rec&&rec.note?rec.note:"";
+    $("pctVal").textContent=$("cPct").value+"%";
+  }
+  function saveCheck(){
+    var pro=$("cPro").checked,voc=$("cVoc").checked,lis=$("cLis").checked;
+    if(!pro&&!voc&&!lis){toast("至少勾选完成一项再保存");return}
+    var min=(pro?15:0)+(voc?20:0)+(lis?35:0);
+    var rec={date:today(),pro:pro,voc:voc,lis:lis,words:+$("cWords").value||0,pct:+$("cPct").value,note:$("cNote").value.trim(),min:min,ts:Date.now()};
+    var idx=-1;DATA.records.forEach(function(r,i){if(r.date===rec.date)idx=i});
+    if(idx>=0)DATA.records[idx]=rec;else DATA.records.push(rec);
+    save(DATA);toast(idx>=0?"已更新今日打卡":"打卡成功，继续加油！");
+    renderAll();
+  }
+  function renderCheck(){
+    var rec=getRec(today());
+    $("checkStatus").textContent=rec?"今日已打卡 ✓":"未打卡";
+    $("checkStatus").style.color=rec?"#166534":"";
+    fillForm(rec);
+    var box=$("recentList"),html="";
+    if(!DATA.records.length){box.innerHTML='<div class="empty"><b>还没有打卡记录</b>完成上方三项动作，保存后这里会显示最近 7 天</div>';return}
+    var recent=DATA.records.slice().sort(function(a,b){return b.date.localeCompare(a.date)}).slice(0,7);
+    recent.forEach(function(r){
+      function b(on,label){return '<span class="bdg '+(on?"on":"off")+'">'+label+'</span>'}
+      html+='<div style="padding:9px 0;border-bottom:1px dashed var(--line)">'+
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="hmeta" style="margin-left:0;text-align:left;color:var(--ink);font-weight:600">'+r.date+'</span>'+
+        '<span class="badges">'+b(r.pro,"发音")+b(r.voc,"词汇")+b(r.lis,"听力")+'</span>'+
+        '<span class="hmeta">+'+(r.words||0)+'词 · '+(r.min||0)+'min · 听懂'+(r.pct||0)+'%</span></div>'+
+        (r.note?'<div class="hnote">'+esc(r.note)+'</div>':'')+'</div>';
+    });
+    box.innerHTML=html;
+  }
+
+  // 看板
+  function rate(key){var n=DATA.records.filter(function(r){return r[key]}).length;return DATA.records.length?Math.round(n/DATA.records.length*100):0}
+  function renderDash(){
+    var rp=rate("pro"),rv=rate("voc"),rl=rate("lis");
+    $("rPro").textContent=rp+"%";$("bPro").style.width=rp+"%";
+    $("rVoc").textContent=rv+"%";$("bVoc").style.width=rv+"%";
+    $("rLis").textContent=rl+"%";$("bLis").style.width=rl+"%";
+    var tw=totalWords(),pct=Math.min(100,Math.round(tw/1500*100));
+    $("vocTargetTxt").textContent=tw.toLocaleString()+" / 1500";
+    $("vocTargetBar").style.width=pct+"%";
+    $("vocHint").textContent=pct>=100?"🎯 已达成 1500 词目标，听力地基已夯实！":"还差 "+(1500-tw).toLocaleString()+" 词达成阶段1目标（"+pct+"%）。";
+    var w=currentWeek();$("phaseName").textContent=phaseName(w);
+    $("doneWeeks").textContent=Math.min(104,Math.max(0,w-1))+" / 104";
+    var sorted=DATA.records.slice().sort(function(a,b){return a.date.localeCompare(b.date)});
+    if(sorted.length>=2){var a=sorted[sorted.length-2].pct||0,b=sorted[sorted.length-1].pct||0,d=b-a;
+      $("pctTrend").textContent=d>0?"↑ 上升 "+d+"%":d<0?"↓ 下降 "+Math.abs(d)+"%":"持平";}
+    else $("pctTrend").textContent="—";
+    drawVocChart(sorted);
+    drawMinChart();
+    drawCal();
+  }
+
+  function setupCanvas(cv){
+    var dpr=window.devicePixelRatio||1,r=cv.getBoundingClientRect();
+    cv.width=r.width*dpr;cv.height=r.height*dpr;
+    var c=cv.getContext("2d");c.scale(dpr,dpr);c.clearRect(0,0,r.width,r.height);
+    return {c:c,w:r.width,h:r.height};
+  }
+  function css(v){var s=getComputedStyle(document.documentElement);return s.getPropertyValue(v).trim()}
+  function drawVocChart(sorted){
+    var cv=$("chartVoc");if(!cv||!cv.offsetParent)return;
+    var o=setupCanvas(cv),c=o.c,w=o.w,h=o.h;
+    var padL=44,padR=14,padT=14,padB=26,pw=w-padL-padR,ph=h-padT-padB;
+    var cum=0,pts=[];
+    sorted.forEach(function(r){cum+=+r.words||0;pts.push({d:r.date,v:cum})});
+    if(!pts.length)pts=[{d:today(),v:0}];
+    var maxV=Math.max(1500,cum)*1.1;
+    function y(v){return padT+ph-(v/maxV)*ph}
+    function x(i){return padL+(pts.length<=1?pw/2:(i/(pts.length-1))*pw)}
+    c.strokeStyle=css("--line")||"#e6eaf2";c.lineWidth=1;c.font="11px sans-serif";c.fillStyle=css("--ink3")||"#94a3b8";
+    [0,500,1000,1500].forEach(function(g){if(g>maxV)return;var yy=y(g);c.beginPath();c.moveTo(padL,yy);c.lineTo(w-padR,yy);c.stroke();c.textAlign="right";c.fillText(g,padL-6,yy+4)});
+    var ty=y(1500);c.save();c.setLineDash([5,4]);c.strokeStyle=css("--teal")||"#0d9488";c.beginPath();c.moveTo(padL,ty);c.lineTo(w-padR,ty);c.stroke();c.restore();
+    c.strokeStyle=css("--indigo")||"#4f46e5";c.lineWidth=2.4;c.beginPath();
+    pts.forEach(function(p,i){i?c.lineTo(x(i),y(p.v)):c.moveTo(x(i),y(p.v))});c.stroke();
+    pts.forEach(function(p,i){c.fillStyle=css("--indigo")||"#4f46e5";c.beginPath();c.arc(x(i),y(p.v),3,0,7);c.fill()});
+    c.fillStyle=css("--ink3")||"#94a3b8";c.textAlign="left";c.fillText(pts[0].d.slice(5),padL,h-6);
+    c.textAlign="right";c.fillText(pts[pts.length-1].d.slice(5),w-padR,h-6);
+  }
+  function drawMinChart(){
+    var cv=$("chartMin");if(!cv||!cv.offsetParent)return;
+    var o=setupCanvas(cv),c=o.c,w=o.w,h=o.h;
+    var padL=30,padR=10,padT=14,padB=24,pw=w-padL-padR,ph=h-padT-padB;
+    var days=[];for(var i=13;i>=0;i--){var d=daysAgo(i),r=getRec(d);days.push({d:d,m:r?(r.min||0):0})}
+    var max=Math.max(70,Math.max.apply(null,days.map(function(x){return x.m})));
+    var bw=pw/days.length*0.66;
+    c.strokeStyle=css("--line")||"#e6eaf2";c.lineWidth=1;c.font="10px sans-serif";c.fillStyle=css("--ink3")||"#94a3b8";
+    [0,35,70].forEach(function(g){var yy=padT+ph-(g/max)*ph;c.beginPath();c.moveTo(padL,yy);c.lineTo(w-padR,yy);c.stroke();c.textAlign="right";c.fillText(g,padL-5,yy+3)});
+    days.forEach(function(x,i){
+      var cx=padL+(i+0.5)*(pw/days.length),bh=(x.m/max)*ph;
+      c.fillStyle=x.m>0?(css("--amber")||"#d97706"):(css("--line")||"#e6eaf2");
+      c.beginPath();c.roundRect?c.roundRect(cx-bw/2,padT+ph-bh,bw,bh,3):c.rect(cx-bw/2,padT+ph-bh,bw,bh);c.fill();
+      if(i%2===0){c.fillStyle=css("--ink3")||"#94a3b8";c.textAlign="center";c.fillText(x.d.slice(8),cx,h-7)}
+    });
+  }
+  function drawCal(){
+    var now=new Date(),y=now.getFullYear(),m=now.getMonth();
+    var first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),box=$("cal"),html="";
+    ["日","一","二","三","四","五","六"].forEach(function(d){html+='<div style="font-size:10px;color:var(--ink3);text-align:center">'+d+'</div>'});
+    for(var i=0;i<first;i++)html+='<div></div>';
+    for(var d=1;d<=dim;d++){
+      var ds=y+"-"+pad(m+1)+"-"+pad(d),r=getRec(ds),lv=0;
+      if(r){var n=(r.pro?1:0)+(r.voc?1:0)+(r.lis?1:0);lv=n}
+      html+='<div class="cday '+(lv?"l"+lv:"")+(ds===today()?" today":"")+'" title="'+ds+(r?" · "+r.min+"min":"")+'">'+d+'</div>';
+    }
+    box.innerHTML=html;
+  }
+
+  // 计划表
+  function renderPlan(){
+    var tb=$("planTable").querySelector("tbody"),w=currentWeek(),html="";
+    PLAN.forEach(function(p){
+      var on=p.w===w;
+      html+='<tr class="'+(on?"cur":"")+'">'+
+        '<td class="wn">第'+p.w+'周'+(on?' <span class="tag amber">当前</span>':'')+'</td>'+
+        '<td>'+esc(p.focus)+'</td><td>'+esc(p.words)+'</td><td>'+esc(p.listen)+'</td><td>'+esc(p.check)+'</td></tr>';
+    });
+    tb.innerHTML=html;
+  }
+
+  // 成果
+  function renderResult(){
+    var sel=$("filterSel").value,arr=DATA.records.slice();
+    if(sel==="phase1"){var wk=currentWeek();arr=arr.filter(function(r){var d=dayDiff(DATA.startDate,r.date);return d>=0&&d<91})}
+    else if(sel==="full")arr=arr.filter(function(r){return r.pro&&r.voc&&r.lis});
+    else if(sel==="7"){arr=arr.filter(function(r){return dayDiff(r.date,today())>=0&&dayDiff(r.date,today())<7})}
+    arr.sort(function(a,b){return b.date.localeCompare(a.date)});
+    $("recCount").textContent=arr.length+" 条";
+    if(!arr.length){$("historyList").innerHTML='<div class="empty"><b>没有符合条件的记录</b>换个筛选条件试试，或先去打卡</div>';return}
+    var html="";
+    arr.forEach(function(r){
+      function b(on,label){return '<span class="bdg '+(on?"on":"off")+'">'+label+'</span>'}
+      html+='<div class="hrow"><span class="hdate">'+r.date+'</span>'+
+        '<span class="badges">'+b(r.pro,"发音")+b(r.voc,"词汇")+b(r.lis,"听力")+'</span>'+
+        '<span class="hmeta">+'+(r.words||0)+'词 · '+(r.min||0)+'min · 听懂'+(r.pct||0)+'%</span>'+
+        (r.note?'<span class="hnote" style="margin-left:8px">'+esc(r.note)+'</span>':'')+'</div>';
+    });
+    $("historyList").innerHTML=html;
+  }
+
+  function renderAll(){renderHero();renderCheck();renderDash();renderPlan();renderResult()}
+
+  // 事件
+  document.querySelectorAll(".navitem").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      document.querySelectorAll(".navitem").forEach(function(b){b.classList.remove("on")});
+      btn.classList.add("on");
+      ["check","dash","plan","result","setting"].forEach(function(t){$("tab-"+t).classList.toggle("hide",t!==btn.dataset.tab)});
+      if(btn.dataset.tab==="dash")setTimeout(function(){renderDash()},30);
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+  $("cPct").addEventListener("input",function(){$("pctVal").textContent=this.value+"%"});
+  $("saveBtn").addEventListener("click",saveCheck);
+  $("fillYesterday").addEventListener("click",function(){
+    var r=null;DATA.records.slice().sort(function(a,b){return b.date.localeCompare(a.date)}).forEach(function(x){if(!r&&x.date!==today())r=x});
+    if(!r){toast("没有可引用的历史记录");return}
+    $("cWords").value=r.words;fillForm({pro:r.pro,voc:r.voc,lis:r.lis,words:r.words,pct:r.pct,note:""});toast("已用 "+r.date+" 的数据预填");
+  });
+  $("filterSel").addEventListener("change",renderResult);
+  $("saveStart").addEventListener("click",function(){
+    var v=$("startDate").value;if(!v){toast("请选择日期");return}
+    DATA.startDate=v;save(DATA);renderAll();toast("开始日期已保存，当前第 "+currentWeek()+" 周");
+  });
+  $("saveGoal").addEventListener("click",function(){
+    DATA.goal=$("goalInput").value.trim()||"目标：雅思 6.0–6.5";save(DATA);renderHero();toast("目标已保存");
+  });
+  $("exportBtn").addEventListener("click",function(){
+    var blob=new Blob([JSON.stringify(DATA,null,2)],{type:"application/json"}),a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download="英语学习备份_"+today()+".json";a.click();URL.revokeObjectURL(a.href);toast("备份已导出");
+  });
+  $("importBtn").addEventListener("click",function(){$("importFile").click()});
+  $("importFile").addEventListener("change",function(e){
+    var f=e.target.files[0];if(!f)return;var rd=new FileReader();
+    rd.onload=function(){
+      try{var d=JSON.parse(rd.result);if(!d.records)throw 0;DATA=d;save(DATA);renderAll();fillSettings();toast("导入成功，共 "+DATA.records.length+" 条记录")}
+      catch(err){toast("导入失败：文件格式不正确")}
+      e.target.value="";
+    };rd.readAsText(f);
+  });
+  $("clearBtn").addEventListener("click",function(){
+    if(!confirm("确定清空所有打卡数据吗？此操作不可恢复，建议先导出备份。"))return;
+    DATA={startDate:today(),goal:DATA.goal,records:[]};save(DATA);renderAll();fillSettings();toast("数据已清空");
+  });
+  function fillSettings(){$("startDate").value=DATA.startDate;$("goalInput").value=DATA.goal||""}
+
+  window.addEventListener("resize",function(){if(!$("tab-dash").classList.contains("hide"))renderDash()});
+  fillSettings();renderAll();
+})();
+</script>
+</body>
+</html>
