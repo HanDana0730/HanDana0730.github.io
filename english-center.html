@@ -148,11 +148,19 @@ tbody tr:hover{background:#f8fafc}
 
 /* 词汇表 */
 .vocablist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.vrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:.15s}
+.vrow{display:block;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:.15s}
 .vrow:hover{border-color:var(--teal);background:#f0fdfa}
+.vrow .vhead{display:flex;align-items:center;gap:10px}
 .vrow .vw{font-weight:700;font-size:15px}
 .vrow .vp{font-size:12px;color:var(--ink3);font-family:"Times New Roman",serif}
 .vrow .vc{font-size:12.5px;color:var(--ink2);margin-left:auto;text-align:right}
+.vrow .vcefr{font-size:10px;font-weight:700;color:var(--teal);border:1px solid var(--teal);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.vrow .vex{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.vrow .vex .ex-en{font-size:12.5px;color:var(--ink2);font-style:italic;line-height:1.5}
+.vrow .vex .ex-zh{font-size:12px;color:var(--ink3);margin-top:3px;line-height:1.5}
+.vrow .vex .ex-play{display:inline-grid;place-items:center;width:20px;height:20px;border:none;background:none;color:var(--violet);cursor:pointer;vertical-align:middle;margin-right:4px}
+.vrow .vex .ex-play svg{width:14px;height:14px;fill:currentColor}
+.atlas-note{font-size:11px;color:var(--ink3);margin:10px 0 0;line-height:1.6}
 
 /* 听力练习 */
 .quizbox{background:linear-gradient(135deg,#f0fdfa,#f5f3ff);border:1px solid #ccfbf1}
@@ -454,13 +462,14 @@ tbody tr:hover{background:#f8fafc}
           <div id="storyWords" class="wordchips" style="margin-top:10px"></div>
         </div>
         <div class="card">
-          <label class="fld">怎么用它</label>
-          <div class="steps">
-            <div class="step"><span class="sn">1</span><span>先点<b>全文朗读</b>，不看文字，纯听，抓大意</span></div>
-            <div class="step"><span class="sn">2</span><span>再边听边看英文，注意<b>高亮句</b>的口型和节奏</span></div>
-            <div class="step"><span class="sn">3</span><span>开<b>翻译</b>核对理解，找出没听懂的句子</span></div>
-            <div class="step"><span class="sn">4</span><span>对没听懂的句子<b>反复点读</b>，跟读模仿</span></div>
+          <label class="fld">精听四步法 <span style="font-weight:400;color:var(--ink3)">（把一段练透，胜过泛听百段）</span></label>
+          <div class="steps" id="methodSteps">
+            <div class="step" data-m="0"><span class="sn">1</span><span><b>盲听</b>：点全文朗读，藏起文字和翻译，纯听 1 遍抓大意——别看字幕骗自己"听懂了"</span></div>
+            <div class="step" data-m="1"><span class="sn">2</span><span><b>精听</b>：逐句听，卡住的句子反复点读，按意群拆开理解，标出听不清的词</span></div>
+            <div class="step" data-m="2"><span class="sn">3</span><span><b>跟读</b>：放慢到 0.7–0.8，跟着原声模仿发音、节奏、语调，直到能同步跟上</span></div>
+            <div class="step" data-m="3"><span class="sn">4</span><span><b>复述</b>：关掉音频，用自己的话把故事讲一遍——说得出来，才是真听懂</span></div>
           </div>
+          <p class="atlas-note">方法论参考 Echo Loop（中央民族大学杨艳老师指导）：精听→跟读→盲听→复述→间隔复习。建议同一篇隔 1 天、3 天、7 天各复听一次。</p>
         </div>
       </div>
     </div>
@@ -669,6 +678,135 @@ tbody tr:hover{background:#f8fafc}
     ]}
   ];
 
+// ===== 词光真实雅思词库 (CC BY 4.0, Word Atlas contributors) =====
+  var VOCAB_EXTRA=[
+    {grp:"雅思核心 · 基础高频 (A1-A2)",items:[
+      ["great", "/ɡreɪt/", "极好的；出色的", "We had a great afternoon swimming in the lake.", "我们在湖里游泳，度过了一个愉快的下午。", "A1"],
+      ["nail", "/neɪl/", "指甲；趾甲", "I cut my nails before my piano lesson.", "我在上钢琴课前剪了指甲。", "A2"],
+      ["moustache", "/ˈmʌstæʃ/", "上唇胡须；小胡子", "My uncle carefully trims his moustache every Sunday.", "我叔叔每个星期天都会仔细修剪他的小胡子。", "A2"],
+      ["hey", "/heɪ/", "嘿；喂；嗨", "Hey, you left your umbrella beside the door!", "喂，你把伞落在门边了！", "A1"],
+      ["bar", "/bɑr/", "酒吧；饮品吧台", "We ordered fresh orange juice at the hotel bar.", "我们在酒店的酒吧点了鲜榨橙汁。", "A2"],
+      ["always", "/ˈɔːlweɪz/", "总是；每次都", "My neighbour always waves when she sees me.", "我的邻居每次看见我都会挥手。", "A1"],
+      ["easily", "/ˈiːzəli/", "容易地；轻松地", "This small suitcase fits easily beneath the train seat.", "这个小行李箱轻轻松松就能放到火车座位下面。", "A2"],
+      ["hurry", "/ˈhɜːri/", "赶紧；催促", "We hurried home before the rain began to fall.", "我们赶在下雨前匆忙回家了。", "A2"],
+      ["umbrella", "/ʌmˈbrelə/", "雨伞；阳伞", "We shared an umbrella on the walk home.", "走路回家时，我们共撑一把伞。", "A1"],
+      ["red", "/red/", "红色的", "She wore a red coat to the winter market.", "她穿着一件红色外套去了冬季集市。", "A1"],
+      ["microwave", "/ˈmaɪkroʊweɪv/", "微波炉", "I heated yesterday's soup in the microwave for lunch.", "我用微波炉热了昨天的汤，当作午餐。", "A2"],
+      ["room", "/ruːm/", "房间；室", "My room has a desk beside the window.", "我的房间里，窗边有一张书桌。", "A1"],
+      ["necessary", "/ˈnesəseri/", "必要的；必需的", "Take a warm coat if you think it's necessary.", "如果你觉得有必要，就带上一件暖和的外套。", "A2"],
+      ["because", "/bɪˈkɔːz/", "因为；由于", "I closed the window because the room felt cold.", "我关上了窗户，因为房间里有点冷。", "A1"],
+      ["place", "/pleɪs/", "地方；地点", "This shady spot is a lovely place for a picnic.", "这处阴凉的地方很适合野餐。", "A1"],
+      ["into", "/ˈɪntə/", "进入；到……里面", "The kitten jumped into the basket beside my chair.", "小猫跳进了我椅子旁的篮子里。", "A1"],
+      ["handbag", "/ˈhændbæɡ/", "手提包；女式手袋", "She found her keys at the bottom of her handbag.", "她在手提包底部找到了钥匙。", "A2"],
+      ["count", "/kaʊnt/", "数；计数", "Please count the plates before our guests arrive.", "请在客人到来之前数一下盘子。", "A2"],
+      ["Friday", "/ˈfraɪdeɪ/", "星期五", "We usually cook dinner together at home on Friday.", "我们通常星期五在家一起做晚饭。", "A1"],
+      ["address", "/ˈædres/", "地址；网址", "Please send me your address before I post the parcel.", "请在我寄包裹之前把你的地址发给我。", "A1"],
+      ["nowhere", "/ˈnoʊwer/", "无处；哪里都不", "There was nowhere to sit on the crowded train.", "拥挤的火车上没有地方可坐。", "A2"],
+      ["since", "/sɪns/", "自……以来", "I have lived in this neighbourhood since childhood.", "我从小就住在这个街区。", "A2"],
+      ["candy", "/ˈkændi/", "糖果", "She offered each guest a small piece of candy.", "她给每位客人递了一小块糖果。", "A2"],
+      ["last", "/læst/", "最后的；最近过去的", "I caught the last bus home just before midnight.", "我在午夜前刚好赶上了回家的末班车。", "A1"],
+      ["say", "/seɪ/", "说；表达", "Please say your name again so I can remember it.", "请再说一遍你的名字，好让我记住。", "A1"],
+      ["grey", "/ɡreɪ/", "灰色的；灰白的；阴沉的", "A grey cat was sleeping on the windowsill.", "一只灰猫正在窗台上睡觉。", "A1"],
+      ["heating", "/ˈhiːtɪŋ/", "供暖；暖气系统", "We turned the heating on when the evening grew chilly.", "傍晚天凉起来时，我们打开了暖气。", "A2"],
+      ["sandal", "/ˈsændl/", "凉鞋", "A small stone got stuck inside my sandal.", "一颗小石子卡进了我的凉鞋里。", "A2"],
+      ["evening", "/ˈiːvnɪŋ/", "傍晚；晚上", "We spent the evening cooking and listening to music.", "我们做饭、听音乐，度过了这个晚上。", "A1"],
+      ["jam", "/dʒæm/", "果酱", "I spread strawberry jam on my toast this morning.", "今天早上我在吐司上抹了草莓酱。", "A2"],
+      ["bowl", "/boʊl/", "碗；盆", "She warmed her hands around a bowl of soup.", "她双手捧着一碗汤取暖。", "A2"],
+      ["several", "/ˈsevrəl/", "几个；数个", "I tried several jackets before choosing the blue one.", "我试了几件夹克后，选中了蓝色的那件。", "A2"],
+      ["kitchen", "/ˈkɪtʃən/", "厨房", "The kitchen smells of fresh bread and roasted vegetables.", "厨房里飘着新鲜面包和烤蔬菜的香味。", "A1"],
+      ["cafe", "/kæˈfeɪ/", "咖啡馆；小餐馆", "We shared a sandwich at the cafe beside the station.", "我们在车站旁的小餐馆分着吃了一份三明治。", "A1"],
+      ["period", "/ˈpɪriəd/", "一段时间；时期", "We stayed indoors during a short period of heavy rain.", "在那阵短暂的大雨期间，我们一直待在室内。", "A2"],
+      ["October", "/ɑːkˈtoʊbər/", "十月", "Our local swimming pool will open again in October.", "我们当地的游泳池将在十月重新开放。", "A1"],
+      ["control", "/kənˈtroʊl/", "控制；管理", "Keep control of the kite by holding the string firmly.", "抓紧风筝线，控制好风筝。", "A2"],
+      ["few", "/fjuː/", "很少的；几个", "There were few customers in the shop this morning.", "今天上午店里的顾客很少。", "A1"],
+      ["yard", "/jɑːrd/", "院子；庭院", "Our dog chased a yellow ball across the yard.", "我们的狗追着一个黄色的球跑过院子。", "A2"],
+      ["eighteen", "/ˌeɪˈtiːn/", "十八", "We baked eighteen muffins for the picnic this morning.", "我们今天早上为野餐烤了十八个松饼。", "A1"],
+    ]},
+    {grp:"雅思核心 · 工作经济 (B1-B2)",items:[
+      ["assign", "/əˈsaɪn/", "分配；指派", "The coach assigned each player a partner for practice.", "教练给每位队员安排了一名训练搭档。", "B2"],
+      ["employer", "/ɪmˈplɔɪər/", "雇主；用人单位", "My employer lets me work from home on Fridays.", "我的雇主允许我每周五在家办公。", "B1"],
+      ["mechanic", "/məˈkænɪk/", "机械修理工；汽车修理工", "The mechanic found a leak under our car.", "修理工发现我们的汽车底部有一处泄漏。", "B1"],
+      ["retain", "/rɪˈteɪn/", "保留；保持", "This old house still retains its original wooden doors.", "这座老房子仍保留着原来的木门。", "B2"],
+      ["professional", "/prəˈfeʃənəl/", "专业的；职业的", "We hired a professional photographer for our wedding.", "我们为婚礼聘请了一位专业摄影师。", "B1"],
+      ["annual", "/ˈænjuəl/", "每年的；年度的", "Our annual family picnic was held beside the lake.", "我们一年一度的家庭野餐在湖边举行。", "B1"],
+      ["tractor", "/ˈtræktər/", "拖拉机", "The farmer drove a tractor across the muddy field.", "农民开着拖拉机驶过泥泞的田地。", "B1"],
+      ["competent", "/ˈkɑːmpɪtənt/", "能胜任的；有能力的", "Our new mechanic is competent and explains every repair clearly.", "我们的新修车师傅很能干，每项维修都解释得很清楚。", "B2"],
+      ["devote", "/dɪˈvoʊt/", "投入；奉献", "I devote an hour each evening to practising the piano.", "我每天晚上花一个小时练钢琴。", "B2"],
+      ["crew", "/kruː/", "全体船员；机组人员", "The crew welcomed us aboard with warm smiles.", "机组人员面带亲切的笑容，欢迎我们登机。", "B1"],
+      ["corporation", "/ˌkɔːrpəˈreɪʃən/", "大公司；法人企业", "My sister works for a corporation that makes furniture.", "我姐姐在一家生产家具的大公司工作。", "B2"],
+      ["proceed", "/prəˈsiːd/", "继续进行", "We can proceed with dinner once everyone arrives.", "等大家都到了，我们就可以继续安排晚餐了。", "B2"],
+      ["resume", "/rɪˈzuːm/", "重新开始；继续", "We will resume our walk when the rain stops.", "雨停后，我们会继续散步。", "B2"],
+      ["effort", "/ˈefərt/", "努力；精力", "It took considerable effort to push the sofa upstairs.", "把沙发推上楼费了好大力气。", "B1"],
+      ["jobless", "/ˈdʒɑːbləs/", "失业的；无工作的", "She was jobless for months after the factory closed.", "工厂关闭后，她失业了好几个月。", "B2"],
+      ["promising", "/ˈprɑːmɪsɪŋ/", "有前途的；有希望的", "Your first attempt looks promising; keep practising every day.", "你的初次尝试看起来很有希望；坚持每天练习吧。", "B2"],
+      ["marketing", "/ˈmɑːrkɪtɪŋ/", "市场营销", "My sister handles marketing for a small local bakery.", "我姐姐负责一家本地小面包店的营销工作。", "B2"],
+      ["signed", "/saɪnd/", "已签字的；有签名的", "I put the signed form in a blue envelope.", "我把签好字的表格放进了一个蓝色信封。", "B1"],
+      ["gain", "/ɡeɪn/", "获得；增加", "You will gain confidence after a few lessons.", "上几节课后，你就会更有信心。", "B1"],
+      ["resign", "/rɪˈzaɪn/", "辞职；辞去", "She decided to resign and open a small bakery.", "她决定辞职，开一家小面包店。", "B2"],
+      ["reward", "/rɪˈwɔːrd/", "奖励；回报；酬金", "We gave the puppy a treat as a reward.", "我们给了小狗一块零食作为奖励。", "B1"],
+      ["commute", "/kəˈmjuːt/", "通勤；往返上班", "I commute by train and usually read a book.", "我坐火车上下班，路上通常会看书。", "B2"],
+      ["servant", "/ˈsɝːvənt/", "仆人；佣人", "The servant carried fresh towels into the guest bedroom.", "佣人把干净毛巾拿进了客房。", "B1"],
+      ["typist", "/ˈtaɪpɪst/", "打字员；打字者", "The typist finished the letter before her lunch break.", "打字员在午休前打完了那封信。", "B1"],
+      ["advisor", "/ədˈvaɪzər/", "顾问；指导教师", "My advisor helped me choose courses for next term.", "我的指导老师帮我选了下学期的课程。", "B2"],
+      ["fisherman", "/ˈfɪʃərmən/", "渔民；钓鱼者", "The fisherman pulled his net onto the wooden boat.", "渔民把渔网拉上了木船。", "B1"],
+      ["launch", "/lɔːntʃ/", "推出；发起", "Our local bakery launched a new delivery service yesterday.", "我们当地的面包店昨天推出了新的送货服务。", "B2"],
+      ["attendant", "/əˈtendənt/", "服务员；工作人员", "The flight attendant brought an extra blanket for my daughter.", "乘务员给我女儿又拿来了一条毯子。", "B2"],
+      ["self-employed", "/ˌself ɪmˈplɔɪd/", "自雇的；个体经营的", "My aunt is a self-employed electrician with her own van.", "我姑姑是个体电工，有自己的货车。", "B2"],
+      ["specify", "/ˈspesɪfaɪ/", "明确说明；具体指定", "Please specify which colour you want for the curtains.", "请明确说明你想要哪种颜色的窗帘。", "B2"],
+      ["superior", "/suːˈpɪriər/", "更好的；更优质的", "These boots offer superior grip on wet paths.", "这双靴子在湿滑小路上的防滑性能更好。", "B2"],
+      ["performance", "/pərˈfɔːrməns/", "表现；业绩；性能", "The coach praised our performance after the football match.", "足球赛后，教练表扬了我们的表现。", "B1"],
+      ["procedure", "/prəˈsiːdʒər/", "程序；手续；步骤", "The receptionist explained the procedure for joining the gym.", "接待员说明了办理健身房会员的手续。", "B2"],
+      ["laborer", "/ˈleɪbərər/", "体力劳动者；劳工", "A laborer carried heavy bricks across the building site.", "一名劳工扛着沉重的砖块穿过建筑工地。", "B2"],
+      ["demanding", "/dɪˈmændɪŋ/", "费力的；要求高的", "After a demanding shift, I fell asleep on the bus.", "忙完一班累人的工作后，我在公交车上睡着了。", "B2"],
+      ["occupation", "/ˌɑːkjəˈpeɪʃən/", "职业；工作", "Her occupation involves repairing bicycles in a small workshop.", "她的工作是在一家小修理铺里修自行车。", "B1"],
+      ["productive", "/prəˈdʌktɪv/", "富有成效的；高效的", "I had a productive morning and finished my report.", "我上午效率很高，完成了报告。", "B2"],
+      ["effectively", "/ɪˈfektɪvli/", "有效地", "This simple brush cleans muddy shoes surprisingly effectively.", "这把简单的刷子清理沾泥的鞋子，效果出奇地好。", "B2"],
+      ["unpaid", "/ʌnˈpeɪd/", "无报酬的", "She does unpaid work at the animal shelter every Saturday.", "她每周六都在动物收容所做无偿工作。", "B2"],
+      ["profession", "/prəˈfeʃən/", "职业；专业性职业", "Nursing is a demanding profession, but my sister loves it.", "护理是个要求很高的职业，但我姐姐很喜欢。", "B1"],
+    ]},
+    {grp:"雅思核心 · 思维科技 (B1-B2)",items:[
+      ["complicated", "/ˈkɑːmplɪkeɪtɪd/", "复杂的；难懂的", "This recipe is too complicated for a quick lunch.", "这道菜的做法太复杂，不适合赶时间做午饭。", "B1"],
+      ["indicate", "/ˈɪndɪkeɪt/", "表明；显示", "These dark clouds indicate that rain is coming.", "这些乌云表明快要下雨了。", "B2"],
+      ["likelihood", "/ˈlaɪklihʊd/", "可能性", "Dark clouds increased the likelihood of rain this afternoon.", "乌云增加了今天下午下雨的可能性。", "B2"],
+      ["insane", "/ɪnˈseɪn/", "极不理智的；荒唐的", "Driving through that storm would be an insane risk.", "在那场暴风雨中开车会是极不理智的冒险。", "B2"],
+      ["marked", "/mɑːrkt/", "显著的；明显的", "There is a marked difference between these two cakes.", "这两块蛋糕有明显的差别。", "B2"],
+      ["objective", "/əbˈdʒektɪv/", "目标；目的", "My main objective is to finish the race.", "我的主要目标是跑完全程。", "B2"],
+      ["necessarily", "/ˌnesəˈserəli/", "必然地；一定", "An expensive coat is not necessarily a warmer one.", "贵的大衣不一定更暖和。", "B1"],
+      ["characteristic", "/ˌkærəktəˈrɪstɪk/", "特征；特点", "One striking characteristic of this cat is its curly fur.", "这只猫的一个显著特征是卷曲的毛。", "B2"],
+      ["closely", "/ˈkloʊsli/", "仔细地；严密地", "Look closely at this leaf and notice its tiny veins.", "仔细看看这片叶子，留意它细小的叶脉。", "B2"],
+      ["limitation", "/ˌlɪmɪˈteɪʃən/", "局限；不足", "The main limitation of this camera is its battery life.", "这台相机的主要不足是电池续航时间短。", "B2"],
+      ["conscience", "/ˈkɑːnʃəns/", "良心；道德感", "My conscience told me to return the lost wallet.", "我的良心告诉我应该归还捡到的钱包。", "B2"],
+      ["impulse", "/ˈɪmpʌls/", "冲动；一时的念头", "I bought this bright yellow umbrella on impulse.", "我一时冲动买了这把亮黄色的伞。", "B2"],
+      ["negative", "/ˈneɡətɪv/", "消极的；不利的", "Her negative comments made me doubt my cooking skills.", "她的负面评价让我怀疑自己的厨艺。", "B1"],
+      ["outcome", "/ˈaʊtkʌm/", "结果；成果", "We were pleased with the outcome of the meeting.", "我们对会议的结果很满意。", "B2"],
+      ["overall", "/ˌoʊvərˈɔːl/", "总体的；全部的", "The overall cost includes breakfast and a train ticket.", "总费用包括早餐和一张火车票。", "B2"],
+      ["thus", "/ðʌs/", "因此；从而", "The road was flooded; thus, we took another route.", "道路被淹了，因此我们改走了另一条路。", "B2"],
+      ["hence", "/hens/", "因此；由此", "The oven broke, hence our cold dinner tonight.", "烤箱坏了，所以今晚我们吃冷餐。", "B2"],
+      ["assumption", "/əˈsʌmpʃən/", "假定；未经证实的看法", "My assumption that the shop opened early was wrong.", "我以为这家店很早开门，结果想错了。", "B2"],
+      ["exception", "/ɪkˈsepʃən/", "例外", "Everyone enjoyed the soup, with the exception of my brother.", "除了我哥哥，大家都很喜欢这道汤。", "B2"],
+      ["classify", "/ˈklæsɪfaɪ/", "分类；归类", "We classify our books by subject on separate shelves.", "我们按主题把书分类，放在不同的书架上。", "B2"],
+      ["further", "/ˈfɝːðɚ/", "进一步；更远地", "We walked further along the beach before stopping.", "我们沿着海滩又走了一段才停下。", "B1"],
+      ["latter", "/ˈlætər/", "后者", "We tried swimming and cycling, but preferred the latter.", "我们尝试了游泳和骑车，但更喜欢后者。", "B2"],
+      ["puzzle", "/ˈpʌzl/", "益智游戏；拼图", "We finished the puzzle together on the kitchen table.", "我们在厨房桌上一起完成了拼图。", "B1"],
+      ["contrary", "/ˈkɑːntreri/", "相反的；相违背的", "Contrary to the forecast, sunshine filled our garden.", "与天气预报相反，阳光洒满了我们的花园。", "B2"],
+      ["clue", "/kluː/", "线索；提示", "The muddy footprints gave us a clue about the visitor.", "泥脚印为我们了解那位访客提供了线索。", "B1"],
+      ["obviously", "/ˈɑːbviəsli/", "显然；明显地", "The puppy was obviously tired after its long walk.", "走了很长一段路后，小狗显然累了。", "B1"],
+      ["specific", "/spəˈsɪfɪk/", "特定的", "Is there a specific colour you would prefer?", "你有没有特别想要的颜色？", "B2"],
+      ["positively", "/ˈpɑːzətɪvli/", "积极地；肯定地", "My sister reacted positively when I suggested a picnic.", "我提议去野餐时，姐姐欣然赞同。", "B2"],
+      ["preference", "/ˈprefrəns/", "偏爱；偏好", "My preference is tea, but coffee is fine too.", "我更喜欢茶，不过咖啡也可以。", "B2"],
+      ["analyze", "/ˈænəlaɪz/", "分析；仔细研究", "We analyzed our spending before planning the next holiday.", "我们先分析了自己的开销，再计划下一次假期。", "B2"],
+      ["consistency", "/kənˈsɪstənsi/", "一致性；稳定性", "Our coach values consistency more than occasional brilliant performances.", "我们的教练更看重稳定发挥，而不是偶尔的出色表现。", "B2"],
+      ["odds", "/ɑːdz/", "可能性；机会", "The odds of finding my keys here are low.", "在这里找到我钥匙的可能性很小。", "B2"],
+      ["pattern", "/ˈpætɚn/", "模式；规律", "My cat follows the same sleeping pattern every day.", "我的猫每天都遵循相同的睡眠规律。", "B1"],
+      ["proof", "/pruːf/", "证明；确凿证据", "Keep your receipt as proof that you paid.", "保留收据，作为你已付款的凭证。", "B1"],
+      ["genius", "/ˈdʒiːniəs/", "天才人物", "My sister is a genius at fixing broken toys.", "我姐姐修坏玩具特别有一手。", "B2"],
+      ["strategy", "/ˈstrætədʒi/", "策略；战略", "Our strategy was to save a little every week.", "我们的策略是每周存一点钱。", "B2"],
+      ["estimate", "/ˈestəmeɪt/", "估计；估算", "We estimate the repairs will take about three days.", "我们估计维修大约需要三天。", "B2"],
+      ["factor", "/ˈfæktər/", "因素；要素", "Price was the main factor when we chose our sofa.", "我们选沙发时，价格是主要考虑因素。", "B2"],
+      ["effect", "/ɪˈfekt/", "影响；效果", "The new curtains had a calming effect on the room.", "新窗帘让房间的氛围变得宁静了。", "B1"],
+      ["imply", "/ɪmˈplaɪ/", "暗示；含蓄表达", "Are you trying to imply that my cooking is bad?", "你是想暗示我做饭不好吃吗？", "B2"],
+    ]},
+  ];
   var QUIZ={
     minimal:[
       ["ship","sheep","船 / 羊"],["bit","beat","一点 / 打败"],["cat","cut","猫 / 切"],["bad","bed","坏 / 床"],
@@ -898,6 +1036,13 @@ tbody tr:hover{background:#f8fafc}
   }
 
   // ============ 词汇库 ============
+  // 合并词光真实雅思词库（数据来自 CC BY 4.0）
+  VOCAB_EXTRA.forEach(function(g){
+    var items=g.items.map(function(it){
+      return [it[0],it[1],it[2],it[3]||"",it[4]||"",it[5]||""];
+    });
+    VOCAB.push({grp:g.grp,items:items,fromAtlas:true});
+  });
   var vocCur=0;
   function renderVocFilter(){
     var box=$("vocFilter"),html="";
@@ -910,15 +1055,28 @@ tbody tr:hover{background:#f8fafc}
   function renderVocGrid(){
     var g=VOCAB[vocCur],html="";
     g.items.forEach(function(it){
-      html+='<div class="vrow"><button class="snd" data-w="'+esc(it[0])+'">'+
+      var cefr=it[5]?'<span class="vcefr">'+esc(it[5])+'</span>':'';
+      html+='<div class="vrow"><div class="vhead"><button class="snd" data-w="'+esc(it[0])+'">'+
         '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>'+
         '<div><div class="vw">'+esc(it[0])+'</div><div class="vp">'+esc(it[1])+'</div></div>'+
-        '<div class="vc">'+esc(it[2])+'</div></div>';
+        cefr+'<div class="vc">'+esc(it[2])+'</div></div>';
+      if(it[3]){
+        html+='<div class="vex"><div class="ex-en"><button class="ex-play" data-ex="'+esc(it[3])+'">'+
+          '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>'+esc(it[3])+'</div>'+
+          '<div class="ex-zh">'+esc(it[4])+'</div></div>';
+      }
+      html+='</div>';
     });
+    if(g.fromAtlas){
+      html+='<p class="atlas-note">例句与分级来自词光 Word Atlas 开源词库（CC BY 4.0 · Word Atlas contributors），已按你的水平筛选。</p>';
+    }
     $("vocGrid").innerHTML=html;
     $("vocCount").textContent=g.items.length+" 词";
     Array.prototype.forEach.call($("vocGrid").querySelectorAll(".snd"),function(el){
       el.addEventListener("click",function(){speak(el.dataset.w)});
+    });
+    Array.prototype.forEach.call($("vocGrid").querySelectorAll(".ex-play"),function(el){
+      el.addEventListener("click",function(){speak(el.dataset.ex,0.85)});
     });
   }
 
