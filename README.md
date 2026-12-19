@@ -6,7 +6,8 @@
 
 - `index.html` — 首页（作品集入口）
 - `ai-dashboard.html` — AI 晨报仪表盘
-- `english-tracker.html` — 英语学习进度追踪器
+- `english-center.html` — 英语学习中心（一站式：音标库/词汇库/听力训练/短文阅读/进度看板，27 段标准发音内嵌，离线可用）
+- `english-tracker.html` — 英语学习进度追踪器（旧版，保留）
 - `milk-tea.html` — 奶茶店商品管理（演示用，数据接口需本地后端）
 
 ## 本地预览
