@@ -902,6 +902,19 @@ tbody tr:hover{background:#f8fafc}
   }
 
   // ============ 发音引擎 ============
+  // iOS Safari 需要用户手势"激活"音频，否则 speechSynthesis 与 audio 都被拦截
+  var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var audioUnlocked=!isIOS;
+  function unlockAudio(){
+    if(audioUnlocked)return;
+    // 播放一段静音 mp3 解锁 Audio 上下文
+    var s=new Audio("data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8OhWkTBGQ2gEiCJImgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//tQxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//tQxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//tQxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+    s.play().catch(function(){});
+    if("speechSynthesis" in window){var u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}
+    audioUnlocked=true;
+  }
+  document.addEventListener("touchend",unlockAudio,{once:true,passive:true});
+  document.addEventListener("click",unlockAudio,{once:true});
   var voicesReady=false;
   function pickVoice(){
     if(!("speechSynthesis" in window))return null;
@@ -922,14 +935,20 @@ tbody tr:hover{background:#f8fafc}
   }
   function speak(text,rateOverride,cb){
     if(!("speechSynthesis" in window)){toast("当前浏览器不支持语音合成，请用 Chrome 或 Edge");return}
-    speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text);
-    u.lang=DATA.accent==="en-GB"?"en-GB":"en-US";
-    u.rate=rateOverride||DATA.rate||0.85;
-    u.pitch=1;
-    var v=pickVoice();if(v)u.voice=v;
-    if(cb){u.onend=cb;u.onerror=cb}
-    speechSynthesis.speak(u);
+    var doSpeak=function(){
+      try{speechSynthesis.cancel()}catch(e){}
+      var u=new SpeechSynthesisUtterance(text);
+      u.lang=DATA.accent==="en-GB"?"en-GB":"en-US";
+      u.rate=rateOverride||DATA.rate||0.85;
+      u.pitch=1;
+      // iOS 上指定 voice 常导致完全无声，交给系统默认
+      if(!isIOS){var v=pickVoice();if(v)u.voice=v}
+      if(cb){u.onend=cb;u.onerror=cb}
+      speechSynthesis.speak(u);
+      // iOS bug：某些版本 speak 后需要再 kick 一次才出声
+      if(isIOS){try{speechSynthesis.resume()}catch(e){}}
+    };
+    if(isIOS)setTimeout(doSpeak,10);else doSpeak();
   }
   function speakSeq(words){
     if(!("speechSynthesis" in window)){toast("当前浏览器不支持语音合成");return}
@@ -1212,20 +1231,43 @@ tbody tr:hover{background:#f8fafc}
     var el=$("sentList").querySelector('.sent[data-i="'+i+'"]');
     if(el){el.classList.add("playing");el.scrollIntoView({block:"nearest",behavior:"smooth"})}
   }
+  function audioSrc(st,i){
+    // iOS 用独立 mp3 文件（data URI 在 iOS 上不可靠），其余用内嵌兜底
+    return (isIOS?"audio/"+st.id+"_"+i+".mp3":"")||"";
+  }
   function playSent(i,onDone){
     stopAudioOnly();
     var st=STORIES[storyCur],s=st.sentences[i];
-    if(!s||!s.audio){if(onDone)onDone();return}
+    if(!s){if(onDone)onDone();return}
     storyPlaying=true;
     highlightSent(i);
-    storyAudio=new Audio(s.audio);
+    var finished=false,timer=null;
+    function done(){
+      if(finished)return;finished=true;storyPlaying=false;
+      if(timer){clearTimeout(timer);timer=null}
+      if(onDone)onDone();
+    }
+    function fallback(){
+      if(finished)return;finished=true;storyPlaying=false;
+      if(timer){clearTimeout(timer);timer=null}
+      // iOS 上 speak 也常被拦，给一次手势提示
+      speak(s.en,storyRate,onDone);
+    }
+    var src=audioSrc(st,i);
+    storyAudio=new Audio();
+    storyAudio.preload="auto";
+    storyAudio.src=isIOS?src:(s.audio||src);
     storyAudio.playbackRate=storyRate;
-    var finished=false;
-    function done(){if(finished)return;finished=true;storyPlaying=false;if(onDone)onDone()}
     storyAudio.onended=done;
-    storyAudio.onerror=function(){done();speak(s.en,storyRate,onDone)};
+    storyAudio.onerror=fallback;
+    storyAudio.oncanplaythrough=function(){
+      // 估算时长，iOS 上 onended 偶发不触发，用定时器兜底
+      var est=(s.en.split(/\s+/).length/2.2+1.5)/storyRate*1000;
+      if(timer)clearTimeout(timer);
+      timer=setTimeout(done,est+3000);
+    };
     var p=storyAudio.play();
-    if(p&&p.catch)p.catch(function(){done();speak(s.en,storyRate,onDone)});
+    if(p&&p.catch)p.catch(fallback);
   }
   function stopAudioOnly(){
     if(storyAudio){try{storyAudio.pause()}catch(e){}storyAudio=null}
